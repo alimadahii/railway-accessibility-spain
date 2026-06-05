@@ -1,0 +1,15 @@
+# Core geospatial + analysis stack for the railway accessibility pipeline.
+# Tested with Python 3.11.
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.5
+pyogrio>=0.7        # fast shapefile / GeoJSON IO backend for GeoPandas
+pandas>=2.0
+numpy>=1.24
+networkx>=3.0
+scipy>=1.10
+pyyaml>=6.0
+rtree>=1.0          # spatial index (used by GeoPandas for sjoin / nearest)
+
+# Optional: only needed if you enable the static PNG preview in run_all.py
+matplotlib>=3.7

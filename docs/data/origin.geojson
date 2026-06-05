@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "origin_name": "Sants",
+        "origin_method": "station_name_match:'Sants'",
+        "longitude": 2.139809,
+        "latitude": 41.378323,
+        "snap_distance_m": 0.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          2.139809,
+          41.378323
+        ]
+      }
+    }
+  ]
+}

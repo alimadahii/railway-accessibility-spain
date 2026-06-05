@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Railway Time Accessibility from Barcelona</title>
+
+  <!-- Leaflet (CDN) -->
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <!-- chroma.js for colour scales (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chroma-js/2.4.2/chroma.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-screen map -->
+  <div id="map"></div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="overlay">
+    <div class="spinner"></div>
+    <div id="loading-text">Loading railway network&hellip;</div>
+  </div>
+
+  <!-- Top-left title panel -->
+  <div id="title-panel" class="panel">
+    <h1>Railway Time Accessibility from Barcelona</h1>
+    <p class="subtitle">Potential reach across conventional and high-speed rail networks</p>
+    <p class="method-note">Simplified speed-based model. Not timetable-based.</p>
+  </div>
+
+  <!-- Right-side statistics panel -->
+  <div id="stats-panel" class="panel">
+    <h2>Current Reach</h2>
+    <div class="stat"><span class="stat-label">Selected time</span><span id="stat-time" class="stat-value">0h 00m</span></div>
+    <div class="stat"><span class="stat-label">Reachable rail length</span><span id="stat-length" class="stat-value">&mdash;</span></div>
+    <div class="stat sub conv"><span class="stat-label">Conventional rail reached</span><span id="stat-conv-len" class="stat-value">&mdash;</span></div>
+    <div class="stat sub hsr"><span class="stat-label">High-speed rail reached</span><span id="stat-hsr-len" class="stat-value">&mdash;</span></div>
+    <div class="divider"></div>
+    <div class="stat"><span class="stat-label">Reachable stations</span><span id="stat-stations" class="stat-value">&mdash;</span></div>
+    <div class="stat sub conv"><span class="stat-label">Conventional stations reached</span><span id="stat-conv-st" class="stat-value">&mdash;</span></div>
+    <div class="stat sub hsr"><span class="stat-label">HSR stations reached</span><span id="stat-hsr-st" class="stat-value">&mdash;</span></div>
+    <div class="divider"></div>
+    <div class="stat"><span class="stat-label">Farthest reachable station</span><span id="stat-farthest" class="stat-value">&mdash;</span></div>
+    <div class="stat"><span class="stat-label">Max network distance</span><span id="stat-maxdist" class="stat-value">&mdash;</span></div>
+  </div>
+
+  <!-- Layer control panel -->
+  <div id="layer-panel" class="panel">
+    <h2>Layers</h2>
+    <label><input type="checkbox" id="lyr-conv" checked> Conventional rail</label>
+    <label><input type="checkbox" id="lyr-hsr" checked> High-speed rail</label>
+    <label><input type="checkbox" id="lyr-conv-st" checked> Conventional stations</label>
+    <label><input type="checkbox" id="lyr-hsr-st" checked> HSR stations</label>
+    <label><input type="checkbox" id="lyr-conv-ctx" checked> Unreachable conventional rail</label>
+    <label><input type="checkbox" id="lyr-hsr-ctx" checked> Unreachable high-speed rail</label>
+    <label><input type="checkbox" id="lyr-base" checked> Basemap</label>
+  </div>
+
+  <!-- Legend -->
+  <div id="legend" class="panel">
+    <h2>Legend</h2>
+    <div class="legend-row"><span class="ln conv-sample"></span> Conventional rail</div>
+    <div class="legend-row"><span class="ln hsr-sample"></span> High-speed rail</div>
+    <div class="legend-row"><span class="ln ctx-sample"></span> Unreachable / context</div>
+    <div class="legend-row"><span class="dot conv-dot"></span> Conventional station</div>
+    <div class="legend-row"><span class="diamond hsr-dot"></span> HSR station</div>
+    <div class="legend-row"><span class="star">&#9733;</span> Origin (Barcelona)</div>
+    <div class="legend-ramp-title">Travel time from Barcelona</div>
+    <div class="legend-ramp"></div>
+    <div class="legend-ramp-labels"><span>Shorter time</span><span>Longer time</span></div>
+  </div>
+
+  <!-- Bottom-left time-control widget -->
+  <div id="time-control" class="panel">
+    <div class="tc-current">
+      <span class="tc-current-label">Reachable within</span>
+      <span id="tc-current-value">0h 00m</span>
+    </div>
+    <input type="range" id="time-slider" min="0" max="720" step="15" value="0" />
+    <div class="tc-ticks"><span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span></div>
+    <div class="tc-buttons">
+      <button id="btn-back" title="Step back 15 minutes">&minus;15 min</button>
+      <button id="btn-play">Play</button>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-fwd" title="Step forward 15 minutes">+15 min</button>
+      <button id="btn-reset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Bottom attribution -->
+  <div id="attribution" class="panel">
+    Data: Spanish railway network. Model: simplified speed-based travel time. Not based on timetables.
+  </div>
+
+  <!-- Error message -->
+  <div id="error" class="overlay hidden">
+    <div id="error-text">Could not load the dashboard data.</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

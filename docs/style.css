@@ -1,0 +1,187 @@
+/* =========================================================================
+   Railway Time Accessibility from Barcelona -- dashboard styles
+   Dark, glowing, GIS-portfolio aesthetic. All UI text is English.
+   ========================================================================= */
+
+:root {
+  --bg: #070a0f;
+  --panel-bg: rgba(12, 16, 23, 0.82);
+  --panel-border: rgba(120, 160, 200, 0.18);
+  --text: #d7dde8;
+  --subtle: #8a94a6;
+  --conv: #2bc4e0;   /* conventional rail -- cyan/teal */
+  --conv-soft: #1b3a44;
+  --hsr: #ffb627;    /* high-speed rail -- warm gold */
+  --hsr-hot: #ff2d95;
+  --origin: #ffffff;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#map { position: absolute; inset: 0; background: var(--bg); z-index: 0; }
+
+/* Keep Leaflet's own dark attribution readable */
+.leaflet-control-attribution {
+  background: rgba(7, 10, 15, 0.7) !important;
+  color: var(--subtle) !important;
+}
+.leaflet-control-attribution a { color: var(--conv) !important; }
+
+/* ----- Generic panel chrome ------------------------------------------- */
+.panel {
+  position: absolute;
+  z-index: 1000;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.panel h1, .panel h2 { margin: 0 0 6px 0; font-weight: 700; }
+
+/* ----- Title panel ----------------------------------------------------- */
+#title-panel { top: 16px; left: 16px; max-width: 360px; }
+#title-panel h1 { font-size: 19px; line-height: 1.2; letter-spacing: .2px; }
+#title-panel .subtitle { margin: 4px 0 6px; font-size: 13px; color: var(--subtle); }
+#title-panel .method-note {
+  margin: 0; font-size: 11.5px; color: var(--hsr);
+  border-left: 2px solid var(--hsr); padding-left: 8px; opacity: .9;
+}
+
+/* ----- Stats panel ----------------------------------------------------- */
+#stats-panel { top: 16px; right: 16px; width: 268px; }
+#stats-panel h2 { font-size: 15px; color: var(--conv); }
+.stat { display: flex; justify-content: space-between; align-items: baseline;
+        gap: 10px; font-size: 12.5px; padding: 3px 0; }
+.stat-label { color: var(--subtle); }
+.stat-value { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.stat.sub .stat-label { padding-left: 10px; font-size: 11.5px; }
+.stat.sub.conv .stat-value { color: var(--conv); }
+.stat.sub.hsr .stat-value { color: var(--hsr); }
+.divider { height: 1px; background: var(--panel-border); margin: 7px 0; }
+
+/* ----- Layer panel (left column, under the title) ---------------------- */
+#layer-panel { top: 190px; left: 16px; width: 224px; }
+#layer-panel h2 { font-size: 14px; }
+#layer-panel label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; padding: 3px 0; cursor: pointer; color: var(--text);
+}
+#layer-panel input { accent-color: var(--conv); cursor: pointer; }
+
+/* ----- Legend ---------------------------------------------------------- */
+#legend { bottom: 34px; right: 16px; width: 230px; }
+.legend-row { padding: 2px 0; }
+#legend h2 { font-size: 14px; }
+.legend-row { display: flex; align-items: center; gap: 9px; font-size: 12px; padding: 2.5px 0; }
+.ln { width: 26px; height: 0; border-radius: 2px; display: inline-block; }
+.conv-sample { border-top: 3px solid var(--conv); box-shadow: 0 0 6px var(--conv); }
+.hsr-sample  { border-top: 5px solid var(--hsr); box-shadow: 0 0 9px var(--hsr-hot); }
+.ctx-sample  { border-top: 2px dashed #4a5364; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.conv-dot { background: var(--conv); box-shadow: 0 0 6px var(--conv); }
+.diamond { width: 10px; height: 10px; display: inline-block; transform: rotate(45deg);
+           background: var(--hsr); box-shadow: 0 0 7px var(--hsr-hot); }
+.star { color: var(--origin); font-size: 15px; text-shadow: 0 0 8px #fff; width: 14px; text-align: center; }
+.legend-ramp-title { margin-top: 9px; font-size: 11.5px; color: var(--subtle); }
+.legend-ramp {
+  height: 11px; border-radius: 6px; margin: 5px 0 3px;
+  background: linear-gradient(to right, #00e5ff, #1f7bff, #ffe14d, #ff9e1b, #ff3b30, #ff2d95);
+}
+.legend-ramp-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--subtle); }
+
+/* ----- Time control ---------------------------------------------------- */
+#time-control { bottom: 34px; left: 16px; width: 360px; }
+.tc-current { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.tc-current-label { font-size: 12px; color: var(--subtle); text-transform: uppercase; letter-spacing: .8px; }
+#tc-current-value { font-size: 24px; font-weight: 700; color: var(--conv);
+                    font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(43,196,224,.4); }
+
+#time-slider { width: 100%; margin: 2px 0 2px; cursor: pointer; appearance: none; height: 6px;
+  border-radius: 4px; background: linear-gradient(to right, var(--conv), var(--hsr)); outline: none; }
+#time-slider::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--conv); box-shadow: 0 0 8px rgba(255,255,255,.6); cursor: pointer; }
+#time-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  border: 2px solid var(--conv); cursor: pointer; }
+
+.tc-ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--subtle); margin-bottom: 9px; }
+.tc-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.tc-buttons button {
+  flex: 1; min-width: 56px; padding: 7px 8px; font-size: 12px; font-weight: 600;
+  color: var(--text); background: rgba(255,255,255,.05);
+  border: 1px solid var(--panel-border); border-radius: 8px; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.tc-buttons button:hover { background: rgba(43,196,224,.16); border-color: var(--conv); }
+.tc-buttons button:active { transform: translateY(1px); }
+#btn-play { color: #aef7c0; }
+#btn-play.active { background: rgba(43,196,224,.22); border-color: var(--conv); }
+
+/* ----- Attribution ----------------------------------------------------- */
+/* Full-width footer strip pinned to the very bottom, behind the panels. */
+#attribution {
+  left: 0; right: 0; bottom: 0; width: 100%;
+  font-size: 11px; color: var(--subtle); padding: 5px 14px; text-align: center;
+  border: none; border-top: 1px solid var(--panel-border); border-radius: 0;
+  background: rgba(7, 10, 15, 0.6); box-shadow: none; z-index: 900;
+}
+
+/* ----- Origin + HSR markers ------------------------------------------- */
+.origin-marker { color: var(--origin); font-size: 20px; line-height: 20px; text-shadow: 0 0 10px #fff, 0 0 18px var(--conv); text-align: center; }
+.origin-label { position: absolute; left: 14px; top: -4px; white-space: nowrap; color: #fff;
+  font-size: 12px; font-weight: 700; text-shadow: 0 0 6px #000; }
+.hsr-marker { width: 12px; height: 12px; transform: rotate(45deg); background: var(--hsr);
+  border: 1px solid #fff3; box-shadow: 0 0 8px var(--hsr-hot); }
+.hsr-marker.dim { opacity: .28; box-shadow: none; }
+
+/* ----- Popups ---------------------------------------------------------- */
+.leaflet-popup-content-wrapper { background: #0d1219; color: var(--text);
+  border: 1px solid var(--panel-border); border-radius: 10px; }
+.leaflet-popup-tip { background: #0d1219; }
+.popup h3 { margin: 0 0 6px; font-size: 13.5px; }
+.popup .row { font-size: 12px; display: flex; justify-content: space-between; gap: 14px; padding: 1px 0; }
+.popup .row .k { color: var(--subtle); }
+.popup .badge { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.popup .badge.conv { background: rgba(43,196,224,.18); color: var(--conv); }
+.popup .badge.hsr  { background: rgba(255,182,39,.18); color: var(--hsr); }
+.popup .yes { color: #7CFFA0; font-weight: 700; }
+.popup .no  { color: #ff7a7a; font-weight: 700; }
+
+/* ----- Overlays (loading / error) ------------------------------------- */
+.overlay { position: absolute; inset: 0; z-index: 3000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; background: rgba(7,10,15,.92);
+  color: var(--text); font-size: 15px; }
+.overlay.hidden { display: none; }
+#error-text { color: #ff9e9e; max-width: 420px; text-align: center; line-height: 1.5; }
+.spinner { width: 46px; height: 46px; border-radius: 50%;
+  border: 4px solid rgba(43,196,224,.25); border-top-color: var(--conv); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ----- Responsive ------------------------------------------------------ */
+/* Compact the panels on narrow laptops so the columns still fit. */
+@media (max-width: 900px) {
+  #stats-panel, #legend { width: 212px; padding: 11px 12px; }
+  #layer-panel { width: 200px; padding: 10px 12px; }
+  #stats-panel { font-size: 10.5px; }
+  #title-panel { max-width: 300px; }
+  #title-panel h1 { font-size: 16px; }
+}
+
+/* True mobile: drop the heaviest panels, stretch the time control. */
+@media (max-width: 560px) {
+  #stats-panel, #layer-panel { display: none; }
+  #title-panel { max-width: 64vw; }
+  #time-control { width: calc(100vw - 32px); }
+  #legend { bottom: 150px; }
+}

@@ -1,0 +1,90 @@
+# =============================================================================
+# config.yaml  --  Railway Time-Accessibility Dashboard from Barcelona
+# -----------------------------------------------------------------------------
+# Every script reads its settings from here. Nothing important is hard-coded in
+# the Python files. The original shapefiles are NEVER modified by this project.
+#
+# Path notes (Windows): use forward slashes "/" even on Windows -- Python and
+# GeoPandas handle them fine and it avoids backslash-escaping headaches in YAML.
+# Absolute paths (e.g. an external E:\ drive) are used as-is; relative paths are
+# resolved against the project root (the folder that contains this config.yaml).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# INPUT DATA  -- read-only. Point these at your local shapefiles.
+# -----------------------------------------------------------------------------
+paths:
+  conventional_lines:    "E:/CLC/2.Railway_Spain/GIS/SHP/dataverse_files/IberianGauge/IberianGauge_Lines/IberianGauge/IberianGauge_Lines.shp"
+  hsr_lines:             "E:/CLC/2.Railway_Spain/GIS/SHP/dataverse_files/HSR/HighSpeed_lines/HSR/HighSpeed_lines.shp"
+  conventional_stations: "E:/CLC/2.Railway_Spain/GIS/SHP/dataverse_files/IberianGauge/IberianGauge_Stations/IberianGauge/IberianGauge_Stations.shp"
+  hsr_stations:          "E:/CLC/2.Railway_Spain/GIS/SHP/dataverse_files/HSR/HighSpeed_Stations/HSR/HighSpeed_Stations.shp"
+
+# -----------------------------------------------------------------------------
+# ORIGIN POINT  (Barcelona Sants / central Barcelona)
+# -----------------------------------------------------------------------------
+origin:
+  name: "Barcelona"
+  # Station-name search is case-insensitive and tries these keywords in order.
+  # The first matching station becomes the origin and is snapped to the network.
+  preferred_station_keywords:
+    - "Barcelona Sants"
+    - "Sants"
+    - "Barcelona"
+  # Used only if no station name matches the keywords above.
+  fallback_lon: 2.1402   # degrees east  (EPSG:4326)
+  fallback_lat: 41.3791  # degrees north (EPSG:4326)
+
+# -----------------------------------------------------------------------------
+# SIMPLIFIED TRAVEL-TIME MODEL
+# -----------------------------------------------------------------------------
+# travel_time_hours = segment_length_km / speed_kmh
+# Conventional segments use conventional_speed_kmh; HSR segments use hsr_speed_kmh.
+# This is a POTENTIAL-reachability model: no timetables, frequency, waiting or
+# transfer scheduling are involved.
+model:
+  conventional_speed_kmh: 80
+  hsr_speed_kmh: 220
+  max_time_hours: 12
+  time_step_minutes: 15
+  station_transfer_penalty_min: 5   # reserved; transfers are simplified (see README)
+  station_dwell_time_min: 0         # reserved; not applied in the simplified model
+  snap_tolerance_m: 100             # graph nodes closer than this are merged
+  web_simplification_tolerance_m: 50  # geometry simplification for web GeoJSON only
+  node_round_m: 1.0                 # vertices rounded to this grid for exact-match merging
+  exclude_closed_lines: false       # keep historical/closed lines (faithful to source)
+
+# -----------------------------------------------------------------------------
+# COORDINATE REFERENCE SYSTEMS
+# -----------------------------------------------------------------------------
+# Source data is EPSG:3034 (ETRS89-extended / LCC Europe). We reproject to a
+# metric equal-area CRS for length + Dijkstra computation, then export web data
+# in lon/lat (EPSG:4326) for Leaflet.
+crs:
+  computation: "EPSG:3035"   # ETRS89-LAEA Europe, metric, equal-area
+  web: "EPSG:4326"           # lon/lat for the web dashboard
+
+# -----------------------------------------------------------------------------
+# I/O  -- encoding + output paths (relative to project root)
+# -----------------------------------------------------------------------------
+io:
+  shapefile_encoding: "utf-8"   # source .dbf is UTF-8; falls back to latin-1 automatically
+
+outputs:
+  processed_dir:     "outputs/processed"
+  accessibility_gpkg: "outputs/processed/railway_accessibility_barcelona.gpkg"
+  accessibility_csv:  "outputs/processed/railway_accessibility_barcelona.csv"
+  graph_pickle:       "data/processed/railway_graph.gpickle"
+  merged_lines_gpkg:  "data/processed/railway_lines_merged.gpkg"
+  merged_stations_gpkg: "data/processed/railway_stations_merged.gpkg"
+  maps_dir:          "outputs/maps_optional"
+  preview_png:       "outputs/maps_optional/barcelona_accessibility_preview.png"
+
+web:
+  data_dir:       "docs/data"
+  rail_edges:     "docs/data/rail_edges.geojson"
+  stations:       "docs/data/stations.geojson"
+  origin:         "docs/data/origin.geojson"
+  metadata:       "docs/data/metadata.json"
+
+project:
+  title: "Railway Time Accessibility from Barcelona"

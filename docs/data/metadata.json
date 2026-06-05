@@ -1,0 +1,38 @@
+{
+  "project_title": "Railway Time Accessibility from Barcelona",
+  "origin_name": "Sants",
+  "origin_method": "station_name_match:'Sants'",
+  "origin_coordinates": {
+    "longitude": 2.139809,
+    "latitude": 41.378323
+  },
+  "origin_snap_distance_m": 0.0,
+  "conventional_speed_kmh": 80,
+  "hsr_speed_kmh": 220,
+  "max_time_hours": 12,
+  "time_step_minutes": 15,
+  "number_of_edges": 2753,
+  "number_of_stations": 2283,
+  "reachable_edges_12h": 2753,
+  "reachable_stations_12h": 2283,
+  "total_network_length_km": 16948.9,
+  "reachable_network_length_12h_km": 16948.9,
+  "total_conventional_length_km": 13706.4,
+  "total_hsr_length_km": 3242.5,
+  "reachable_conventional_length_12h_km": 13706.4,
+  "reachable_hsr_length_12h_km": 3242.5,
+  "conventional_stations_total": 2245,
+  "hsr_stations_total": 38,
+  "crs_computation": "EPSG:3035",
+  "crs_web": "EPSG:4326",
+  "preprocessing_date": "2026-06-06",
+  "model_note": "Simplified speed-based potential-accessibility model. travel_time = segment_length_km / assumed_average_speed. Conventional rail: 80 km/h; high-speed rail: 220 km/h.",
+  "caveats": [
+    "Not based on real timetables, frequencies or service availability.",
+    "No waiting time, dwell time or transfer scheduling is modelled.",
+    "Transfers between conventional and high-speed networks are simplified (stations that fall within the snap tolerance share a graph node).",
+    "Average speeds are assumed constant across the whole network.",
+    "Historical / closed lines present in the source data may be included.",
+    "Results represent POTENTIAL railway reachability, not scheduled travel time."
+  ]
+}
