@@ -14,6 +14,10 @@ planner.
 > _Screenshot placeholder — replace with a screenshot of the live dashboard
 > (`docs/index.html`) for your portfolio._
 
+> **Also in this repo:** [Madrid Sunrise Wave — European Rail Reach](europe_madrid/README.md),
+> a sibling dashboard answering "how far by train, hour by hour, from Madrid
+> across Iberia and Europe?" — served at [`docs/europe/`](docs/europe/index.html).
+
 ---
 
 ## What the dashboard does

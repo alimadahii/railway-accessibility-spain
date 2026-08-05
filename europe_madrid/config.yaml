@@ -1,0 +1,56 @@
+# =============================================================================
+# config.yaml -- Madrid "Sunrise Wave" European Rail Reach Dashboard
+# -----------------------------------------------------------------------------
+# Same philosophy as the top-level Barcelona project's config.yaml: every
+# script reads its settings from here, nothing important is hard-coded.
+# This project does NOT touch the top-level config.yaml or the Barcelona
+# pipeline at all -- it is a fully independent sibling project that happens
+# to publish its web dashboard under the same docs/ GitHub Pages root, at
+# docs/europe/.
+# =============================================================================
+
+paths:
+  nodes_csv: "europe_madrid/data/nodes.csv"
+  edges_csv: "europe_madrid/data/edges.csv"
+
+origin:
+  id: "madrid"
+  name: "Madrid"
+
+# -----------------------------------------------------------------------------
+# MODEL
+# -----------------------------------------------------------------------------
+# This is a curated city-hub graph, not a real track network: nodes are major
+# stations/cities, edges are direct rail services with an approximate average
+# door-to-door travel time in hours (curated from well-known public timetable
+# durations -- AVE, TGV, Eurostar, ICE, Thalys, Frecciarossa, etc.). It is a
+# POTENTIAL-reachability model, same spirit as the Barcelona project: no live
+# timetables, frequencies, or transfer waiting times are modelled.
+model:
+  max_time_hours: 28
+  time_step_hours: 1
+  # Aura ("sunrise wavefront glow") polygons: buffer radius per node in metres,
+  # widened a little for hub-tier nodes so it reads well when zoomed out.
+  aura_radius_iberia_m: 55000
+  aura_radius_hub_m: 90000
+  # Curved-arc geometry: how far the arc bulges away from the straight line,
+  # as a fraction of the great-circle chord length.
+  arc_bulge_fraction: 0.12
+
+crs:
+  computation: "EPSG:3035"   # ETRS89-LAEA Europe, metric, equal-area
+  web: "EPSG:4326"           # lon/lat for the web dashboard
+
+outputs:
+  maps_dir: "europe_madrid/outputs/maps_optional"
+  preview_png: "europe_madrid/outputs/maps_optional/madrid_europe_reach_preview.png"
+
+web:
+  data_dir: "docs/europe/data"
+  edges: "docs/europe/data/edges.geojson"
+  cities: "docs/europe/data/cities.geojson"
+  origin: "docs/europe/data/origin.geojson"
+  metadata: "docs/europe/data/metadata.json"
+
+project:
+  title: "Madrid Sunrise Wave -- European Rail Reach"

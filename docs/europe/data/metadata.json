@@ -1,0 +1,33 @@
+{
+  "title": "Madrid Sunrise Wave -- European Rail Reach",
+  "generated_at": "2026-08-05T15:47:22+00:00",
+  "origin": "Madrid",
+  "max_time_hours": 28,
+  "time_step_hours": 1,
+  "node_count": 87,
+  "edge_count": 120,
+  "reachable_node_count": 87,
+  "countries_reached": [
+    "AT",
+    "BE",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "ES",
+    "FR",
+    "GB",
+    "HR",
+    "HU",
+    "IT",
+    "LU",
+    "NL",
+    "PL",
+    "PT",
+    "SE",
+    "SI"
+  ],
+  "farthest_city": "Ljubljana",
+  "farthest_hours": 27.400000000000002,
+  "model_disclaimer": "Curated city-hub graph with approximate real-world average travel times per direct rail service. Not a live timetable journey planner -- no frequencies, waiting or transfer times are modelled."
+}

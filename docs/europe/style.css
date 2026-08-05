@@ -1,0 +1,212 @@
+/* =========================================================================
+   Madrid Sunrise Wave -- European Rail Reach -- dashboard styles
+   Dark "night map" with a dawn/sunrise gradient palette (indigo -> violet ->
+   coral -> gold), deliberately different from both Chronotrains' flat green
+   polygons and the sibling Barcelona dashboard's cyan/gold styling.
+   ========================================================================= */
+
+:root {
+  --bg: #0a0714;
+  --panel-bg: rgba(15, 10, 26, 0.82);
+  --panel-border: rgba(200, 160, 220, 0.18);
+  --text: #eee6f7;
+  --subtle: #9c8fb0;
+  --violet: #9b3fae;
+  --violet-soft: #2a1c40;
+  --gold: #ffd166;
+  --hot: #ff6a3d;
+  --origin: #fffdf5;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#map { position: absolute; inset: 0; background: var(--bg); z-index: 0; }
+
+.leaflet-control-attribution {
+  background: rgba(10, 7, 20, 0.7) !important;
+  color: var(--subtle) !important;
+}
+.leaflet-control-attribution a { color: var(--gold) !important; }
+
+/* ----- Generic panel chrome ------------------------------------------- */
+.panel {
+  position: absolute;
+  z-index: 1000;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.panel h1, .panel h2 { margin: 0 0 6px 0; font-weight: 700; }
+
+/* ----- Title panel ------------------------------------------------------ */
+#title-panel { top: 16px; left: 16px; max-width: 380px; }
+#title-panel h1 { font-size: 19px; line-height: 1.2; letter-spacing: .2px; }
+#title-panel .subtitle { margin: 4px 0 6px; font-size: 13px; color: var(--subtle); }
+#title-panel .method-note {
+  margin: 0 0 8px; font-size: 11.5px; color: var(--gold);
+  border-left: 2px solid var(--gold); padding-left: 8px; opacity: .9;
+}
+#title-panel .nav-link {
+  display: inline-block; font-size: 11.5px; color: var(--violet);
+  text-decoration: none; border: 1px solid var(--panel-border);
+  border-radius: 7px; padding: 4px 9px; transition: background .15s, border-color .15s;
+}
+#title-panel .nav-link:hover { background: rgba(155, 63, 174, .18); border-color: var(--violet); }
+
+/* ----- Stats panel ------------------------------------------------------ */
+#stats-panel { top: 16px; right: 16px; width: 264px; }
+#stats-panel h2 { font-size: 15px; color: var(--gold); }
+.stat { display: flex; justify-content: space-between; align-items: baseline;
+        gap: 10px; font-size: 12.5px; padding: 3px 0; }
+.stat-label { color: var(--subtle); }
+.stat-value { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.divider { height: 1px; background: var(--panel-border); margin: 7px 0; }
+
+/* ----- Layer panel -------------------------------------------------------*/
+#layer-panel { top: 226px; left: 16px; width: 210px; }
+#layer-panel h2 { font-size: 14px; }
+#layer-panel label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12.5px; padding: 3px 0; cursor: pointer; color: var(--text);
+}
+#layer-panel input { accent-color: var(--violet); cursor: pointer; }
+
+/* ----- Legend ------------------------------------------------------------*/
+#legend { bottom: 34px; right: 16px; width: 240px; }
+#legend h2 { font-size: 14px; }
+.legend-row { display: flex; align-items: center; gap: 9px; font-size: 12px; padding: 2.5px 0; }
+.ln { width: 26px; height: 0; border-radius: 2px; display: inline-block; }
+.hsr-sample { border-top: 3px solid var(--gold); box-shadow: 0 0 7px var(--hot); }
+.conv-sample { border-top: 2px dashed var(--violet); box-shadow: 0 0 5px var(--violet); }
+.ctx-sample { border-top: 2px dashed #423455; }
+.dot { border-radius: 50%; display: inline-block; }
+.dot.iberia { width: 7px; height: 7px; background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+.dot.hub { width: 11px; height: 11px; background: var(--violet); box-shadow: 0 0 7px var(--violet); }
+.star { color: var(--origin); font-size: 15px; text-shadow: 0 0 8px #fff; width: 14px; text-align: center; }
+.legend-ramp-title { margin-top: 9px; font-size: 11.5px; color: var(--subtle); }
+.legend-ramp {
+  height: 11px; border-radius: 6px; margin: 5px 0 3px;
+  background: linear-gradient(to right, #231651, #4b2e83, #9b3fae, #e0527a, #ff8a3d, #ffd166);
+}
+.legend-ramp-labels { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--subtle); }
+
+/* ----- Time control ------------------------------------------------------*/
+#time-control { bottom: 34px; left: 16px; width: 370px; }
+.tc-current { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.tc-current-label { font-size: 12px; color: var(--subtle); text-transform: uppercase; letter-spacing: .8px; }
+#tc-current-value { font-size: 24px; font-weight: 700; color: var(--gold);
+                    font-variant-numeric: tabular-nums; text-shadow: 0 0 12px rgba(255,209,102,.4); }
+
+#time-slider { width: 100%; margin: 2px 0 2px; cursor: pointer; appearance: none; height: 6px;
+  border-radius: 4px; background: linear-gradient(to right, #4b2e83, var(--gold)); outline: none; }
+#time-slider::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--violet); box-shadow: 0 0 8px rgba(255,255,255,.6); cursor: pointer; }
+#time-slider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  border: 2px solid var(--violet); cursor: pointer; }
+
+.tc-ticks { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--subtle); margin-bottom: 9px; }
+.tc-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.tc-buttons button {
+  flex: 1; min-width: 56px; padding: 7px 8px; font-size: 12px; font-weight: 600;
+  color: var(--text); background: rgba(255,255,255,.05);
+  border: 1px solid var(--panel-border); border-radius: 8px; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.tc-buttons button:hover { background: rgba(155,63,174,.20); border-color: var(--violet); }
+.tc-buttons button:active { transform: translateY(1px); }
+#btn-play { color: #ffe6a8; }
+#btn-play.active { background: rgba(255,209,102,.20); border-color: var(--gold); }
+
+/* ----- Attribution ------------------------------------------------------ */
+#attribution {
+  left: 0; right: 0; bottom: 0; width: 100%;
+  font-size: 11px; color: var(--subtle); padding: 5px 14px; text-align: center;
+  border: none; border-top: 1px solid var(--panel-border); border-radius: 0;
+  background: rgba(10, 7, 20, 0.6); box-shadow: none; z-index: 900;
+}
+
+/* ----- Origin marker ------------------------------------------------------*/
+.origin-marker { color: var(--origin); font-size: 20px; line-height: 20px;
+  text-shadow: 0 0 10px #fff, 0 0 18px var(--gold); text-align: center; }
+.origin-label { position: absolute; left: 14px; top: -4px; white-space: nowrap; color: #fff;
+  font-size: 12px; font-weight: 700; text-shadow: 0 0 6px #000; }
+
+/* ----- Popups ------------------------------------------------------------*/
+.leaflet-popup-content-wrapper { background: #150f22; color: var(--text);
+  border: 1px solid var(--panel-border); border-radius: 10px; }
+.leaflet-popup-tip { background: #150f22; }
+.popup h3 { margin: 0 0 6px; font-size: 13.5px; }
+.popup .row { font-size: 12px; display: flex; justify-content: space-between; gap: 14px; padding: 1px 0; }
+.popup .row .k { color: var(--subtle); }
+.popup .badge { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.popup .badge.hub { background: rgba(155,63,174,.22); color: var(--violet); }
+.popup .badge.iberia { background: rgba(255,209,102,.20); color: var(--gold); }
+
+/* ----- Panel show/hide toggle (mobile-first) ---------------------------- */
+.panel-toggle {
+  position: absolute; z-index: 1100; top: 16px; right: 16px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  border-radius: 10px; color: var(--text); font-size: 12.5px; font-weight: 600;
+  padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.panel-toggle:hover { border-color: var(--violet); }
+/* When panels are hidden, only the map, the toggle button and the time
+   control (compacted) stay visible so the map itself is never blocked. */
+body.panels-hidden #title-panel,
+body.panels-hidden #stats-panel,
+body.panels-hidden #layer-panel,
+body.panels-hidden #legend,
+body.panels-hidden #attribution { display: none; }
+
+/* ----- Sunrise pulse: recently-reached cities/links glow-throb ---------- */
+@keyframes sunrise-pulse {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+.pulse-el { animation: sunrise-pulse 1.5s ease-in-out infinite; }
+
+/* ----- Overlays (loading / error) --------------------------------------- */
+.overlay { position: absolute; inset: 0; z-index: 3000; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px; background: rgba(10,7,20,.94);
+  color: var(--text); font-size: 15px; }
+.overlay.hidden { display: none; }
+#error-text { color: #ffb199; max-width: 420px; text-align: center; line-height: 1.5; }
+.spinner { width: 46px; height: 46px; border-radius: 50%;
+  border: 4px solid rgba(155,63,174,.25); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ----- Responsive --------------------------------------------------------*/
+@media (max-width: 900px) {
+  #stats-panel, #legend { width: 214px; padding: 11px 12px; }
+  #layer-panel { width: 190px; padding: 10px 12px; }
+  #stats-panel { font-size: 10.5px; }
+  #title-panel { max-width: 300px; }
+  #title-panel h1 { font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  #stats-panel, #layer-panel { display: none; }
+  #title-panel { max-width: calc(100vw - 96px); padding: 10px 12px; }
+  #title-panel h1 { font-size: 14px; }
+  #title-panel .subtitle, #title-panel .nav-link { display: none; }
+  #time-control { width: calc(100vw - 24px); left: 12px; bottom: 12px; padding: 10px 12px; }
+  #tc-current-value { font-size: 19px; }
+  .tc-ticks { margin-bottom: 6px; }
+  .tc-buttons button { padding: 6px; font-size: 11px; min-width: 44px; }
+  #legend { display: none; }
+  .panel-toggle { top: 12px; right: 12px; padding: 7px 10px; }
+}
